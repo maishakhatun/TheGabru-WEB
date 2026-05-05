@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THGABRU — Wear The Statement</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        'brand-black': '#0A0A0A',
+        'brand-dark': '#050505',
+        'brand-red': '#FF3333',
+        'brand-gold': '#C9A96E',
+        'brand-cream': '#F8F5F0',
+        'brand-grey': '#888888',
+        'brand-card': '#141414',
+        'brand-border': '#222222',
+      },
+      fontFamily: {
+        'heading': ['Oswald', 'sans-serif'],
+        'body': ['Inter', 'sans-serif'],
+      },
+      borderRadius: { 'brand': '4px' }
+    }
+  }
+}
+</script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  ::selection { background: #e0b461; color: #0A0A0A; }
+  ::-webkit-scrollbar { width: 6px; height: 4px; }
+  ::-webkit-scrollbar-track { background: #0A0A0A; }
+  ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #C9A96E; }
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  @keyframes cartBounce {
+    0%, 100% { transform: scale(1); }
+    30% { transform: scale(1.35); }
+    60% { transform: scale(0.9); }
+    80% { transform: scale(1.1); }
+  }
+  .cart-bounce { animation: cartBounce 0.5s ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  .slide-up { animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+
+  @keyframes slideDown {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .slide-down { animation: slideDown 0.3s ease; }
+
+  @keyframes toastIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes toastOut {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+  }
+  .toast-in { animation: toastIn 0.4s ease forwards; }
+  .toast-out { animation: toastOut 0.3s ease forwards; }
+
+  .ken-burns { transition: transform 8s cubic-bezier(0.25, 0.1, 0.25, 1); }
+  .ken-burns:hover { transform: scale(1.03); }
+
+  .page-section { display: none; }
+  .page-section.active { display: block; }
+
+  .nav-solid { background: rgba(10,10,10,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid #222; }
+
+  .btn-fill { position: relative; overflow: hidden; z-index: 1; }
+  .btn-fill::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: #C9A96E; transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s ease; z-index: -1;
+  }
+  .btn-fill:hover::before { transform: scaleX(1); }
+  .btn-fill:hover { color: #0A0A0A !important; border-color: #C9A96E !important; }
+
+  .size-btn.selected { background: #fff; color: #0A0A0A; }
+  .size-btn.sold-out { opacity: 0.3; pointer-events: none; text-decoration: line-through; }
+
+  .filter-pill.active { background: #fff; color: #0A0A0A; }
+
+  .overlay-bg { background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); }
+
+  .masonry-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 120px; gap: 4px; }
+  .masonry-grid .span-2r { grid-row: span 2; }
+  .masonry-grid .span-2c { grid-column: span 2; }
+  @media(min-width: 768px) { .masonry-grid { grid-auto-rows: 180px; gap: 6px; } }
+
+  input:focus, select:focus, textarea:focus { outline: none; border-color: #C9A96E !important; }
+
+  .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .accordion-content.open { max-height: 500px; }
+
+  .order-success-check {
+    width: 80px; height: 80px; border-radius: 50%; background: #C9A96E;
+    display: flex; align-items: center; justify-content: center;
+    animation: cartBounce 0.6s ease 0.3s both;
+  }
+
+  .essential-number {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(8rem, 20vw, 16rem);
+    font-weight: 700;
+    line-height: 0.85;
+    -webkit-text-stroke: 1px #C9A96E;
+    color: transparent;
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    opacity: 0.35;
+  }
+  @media(min-width: 768px) { .essential-number { right: 8%; opacity: 0.4; } }
+
+  .essential-image-wrap {
+    overflow: hidden; border-radius: 4px; position: relative;
+  }
+  .essential-image-wrap::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(201,169,110,0.06) 0%, transparent 60%);
+    pointer-events: none; opacity: 0; transition: opacity 0.5s ease;
+  }
+  .essential-image-wrap:hover::after { opacity: 1; }
+
+  .gold-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, #C9A96E 50%, transparent 100%);
+  }
+
+  .catalogue-card { position: relative; overflow: hidden; border-radius: 4px; cursor: pointer; }
+  .catalogue-card::before {
+    content: ''; position: absolute; inset: 0;
+    border: 1px solid transparent; border-radius: 4px;
+    transition: border-color 0.4s ease; z-index: 2; pointer-events: none;
+  }
+  .catalogue-card:hover::before { border-color: rgba(201,169,110,0.4); }
+
+  .star-gold { color: #C9A96E; fill: #C9A96E; }
+
+  /* Back to Top Button */
+  #back-to-top {
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transform: translateY(10px);
+  }
+  #back-to-top.visible {
+    opacity: 1; pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  /* Info page list styling */
+  .info-list li {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+  .info-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 6px;
+    height: 6px;
+    background: #C9A96E;
+    border-radius: 50%;
+  }
+</style>
+</head>
+<body class="bg-brand-black text-white font-body">
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container" class="fixed top-20 right-4 z-[200] flex flex-col gap-2"></div>
+
+<!-- BACK TO TOP BUTTON -->
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fixed bottom-6 right-6 z-[90] w-12 h-12 bg-brand-card border border-brand-border rounded-full flex items-center justify-center text-brand-grey hover:text-brand-gold hover:border-brand-gold transition-all duration-300" aria-label="Back to top">
+  <i data-lucide="arrow-up" class="w-5 h-5"></i>
+</button>
+
+<!-- NAVIGATION -->
+<nav id="main-nav" class="fixed top-0 left-0 right-0 z-[100] transition-all duration-300">
+  <div class="max-w-[1400px] mx-auto px-6 md:px-8 flex items-center justify-between h-16">
+    <button id="menu-toggle" class="lg:hidden p-1" aria-label="Menu">
+      <i data-lucide="menu" class="w-6 h-6"></i>
+    </button>
+    <a href="#" onclick="navigateTo('home'); return false;" class="font-heading text-2xl md:text-3xl font-bold tracking-tight">THGABRU</a>
+    <div id="nav-links" class="hidden lg:flex items-center gap-8">
+      <a href="#" onclick="navigateTo('shop'); return false;" class="text-xs font-medium uppercase tracking-[0.2em] text-brand-grey hover:text-white transition-colors">Shop</a>
+      <a href="#" onclick="navigateTo('catalogues'); return false;" class="text-xs font-medium uppercase tracking-[0.2em] text-brand-grey hover:text-white transition-colors">Lookbook</a>
+      <a href="#" onclick="navigateTo('about'); return false;" class="text-xs font-medium uppercase tracking-[0.2em] text-brand-grey hover:text-white transition-colors">About</a>
+      <a href="#" onclick="navigateTo('contact'); return false;" class="text-xs font-medium uppercase tracking-[0.2em] text-brand-grey hover:text-white transition-colors">Contact</a>
+    </div>
+    <button onclick="navigateTo('cart')" class="relative p-1" aria-label="Cart">
+      <i data-lucide="shopping-bag" class="w-5 h-5" id="cart-icon"></i>
+      <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-brand-red text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu" class="fixed inset-0 z-[150] hidden">
+  <div class="overlay-bg absolute inset-0" onclick="closeMobileMenu()"></div>
+  <div class="absolute right-0 top-0 bottom-0 w-72 bg-brand-black border-l border-brand-border p-8 slide-up">
+    <button onclick="closeMobileMenu()" class="absolute top-5 right-5"><i data-lucide="x" class="w-6 h-6"></i></button>
+    <div class="mt-16 flex flex-col gap-6">
+      <a href="#" onclick="navigateTo('shop'); closeMobileMenu(); return false;" class="font-heading text-3xl uppercase tracking-tight hover:text-brand-gold transition-colors">Shop</a>
+      <a href="#" onclick="navigateTo('catalogues'); closeMobileMenu(); return false;" class="font-heading text-3xl uppercase tracking-tight hover:text-brand-gold transition-colors">Lookbook</a>
+      <a href="#" onclick="navigateTo('about'); closeMobileMenu(); return false;" class="font-heading text-3xl uppercase tracking-tight hover:text-brand-gold transition-colors">About</a>
+      <a href="#" onclick="navigateTo('contact'); closeMobileMenu(); return false;" class="font-heading text-3xl uppercase tracking-tight hover:text-brand-gold transition-colors">Contact</a>
+      <div class="mt-6 pt-6 border-t border-brand-border flex gap-4">
+        <a href="#" class="text-brand-grey hover:text-brand-gold transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+        <a href="#" class="text-brand-grey hover:text-brand-gold transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SIZE GUIDE MODEL -->
+<div id="size-guide-modal" class="fixed inset-0 z-[160] hidden">
+  <div class="overlay-bg absolute inset-0" onclick="closeSizeGuide()"></div>
+  <div class="absolute inset-x-4 top-1/2 -translate-y-1/2 md:max-w-lg md:mx-auto bg-brand-card border border-brand-border rounded-brand p-6 slide-down">
+    <div class="flex items-center justify-between mb-6">
+      <h3 class="font-heading text-xl uppercase tracking-tight">Size Guide</h3>
+      <button onclick="closeSizeGuide()"><i data-lucide="x" class="w-5 h-5"></i></button>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead><tr class="border-b border-brand-border">
+          <th class="text-left py-3 pr-4 text-brand-grey font-medium uppercase text-xs">Size</th>
+          <th class="text-left py-3 pr-4 text-brand-grey font-medium uppercase text-xs">Chest</th>
+          <th class="text-left py-3 pr-4 text-brand-grey font-medium uppercase text-xs">Length</th>
+          <th class="text-left py-3 text-brand-grey font-medium uppercase text-xs">Shoulder</th>
+        </tr></thead>
+        <tbody class="text-brand-grey">
+          <tr class="border-b border-brand-border"><td class="py-3 pr-4 text-white font-medium">XS</td><td class="py-3 pr-4">36"</td><td class="py-3 pr-4">26"</td><td class="py-3">16"</td></tr>
+          <tr class="border-b border-brand-border"><td class="py-3 pr-4 text-white font-medium">S</td><td class="py-3 pr-4">38"</td><td class="py-3 pr-4">27"</td><td class="py-3">17"</td></tr>
+          <tr class="border-b border-brand-border"><td class="py-3 pr-4 text-white font-medium">M</td><td class="py-3 pr-4">40"</td><td class="py-3 pr-4">28"</td><td class="py-3">18"</td></tr>
+          <tr class="border-b border-brand-border"><td class="py-3 pr-4 text-white font-medium">L</td><td class="py-3 pr-4">42"</td><td class="py-3 pr-4">29"</td><td class="py-3">19"</td></tr>
+          <tr class="border-b border-brand-border"><td class="py-3 pr-4 text-white font-medium">XL</td><td class="py-3 pr-4">44"</td><td class="py-3 pr-4">30"</td><td class="py-3">20"</td></tr>
+          <tr><td class="py-3 pr-4 text-white font-medium">XXL</td><td class="py-3 pr-4">46"</td><td class="py-3 pr-4">31"</td><td class="py-3">21"</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-xs text-brand-grey mt-4">All measurements are in inches. Oversized fit — go with your regular size for the intended drop.</p>
+  </div>
+</div>
+
+<!-- QUICK ADD DRAWER -->
+<div id="quick-add-drawer" class="fixed inset-0 z-[140] hidden">
+  <div class="overlay-bg absolute inset-0" onclick="closeQuickAdd()"></div>
+  <div class="absolute bottom-0 left-0 right-0 bg-brand-card border-t border-brand-border rounded-t-2xl p-6 slide-up">
+    <div class="w-10 h-1 bg-brand-border rounded-full mx-auto mb-5"></div>
+    <div class="flex items-start gap-4 mb-5">
+      <img id="qa-image" src="" alt="" class="w-20 h-20 object-cover rounded-brand bg-brand-black">
+      <div>
+        <h3 id="qa-name" class="font-heading text-lg uppercase tracking-tight"></h3>
+        <p id="qa-price" class="text-brand-gold font-semibold mt-1"></p>
+      </div>
+    </div>
+    <p class="text-xs uppercase tracking-[0.15em] text-brand-grey mb-3">Select Size</p>
+    <div id="qa-sizes" class="flex flex-wrap gap-2 mb-5"></div>
+    <button id="qa-add-btn" onclick="quickAddToCart()" class="w-full py-4 bg-white text-brand-black font-heading text-sm uppercase tracking-[0.15em] rounded-brand hover:bg-brand-gold hover:text-brand-black transition-colors disabled:opacity-30 disabled:cursor-not-allowed" disabled>Add to Cart</button>
+  </div>
+</div>
+
+
+<!-- ==================== PAGE: HOME ==================== -->
+<div id="page-home" class="page-section active">
+
+  <!-- HERO -->
+  <section class="relative h-screen min-h-[700px] flex items-end overflow-hidden">
+    <img id="img-hero" src="" alt="Hero" class="absolute inset-0 w-full h-full object-cover ken-burns" style="filter: brightness(0.35) saturate(0.6);">
+    <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-transparent to-transparent"></div>
+    <div class="relative z-10 max-w-[1400px] mx-auto px-6 md:px-8 pb-24 md:pb-32 w-full">
+      <p class="text-brand-gold text-[10px] md:text-xs font-medium uppercase tracking-[0.35em] mb-4 fade-up">SS26 Collection</p>
+      <h1 class="font-heading text-5xl md:text-7xl lg:text-[6.5rem] font-bold uppercase leading-[0.9] tracking-tight mb-6 fade-up">Wear The<br>Statement.</h1>
+      <p class="text-brand-grey text-sm md:text-base max-w-md mb-8 fade-up">Premium heavyweight tees built for the streets. No logos, just attitude.</p>
+      <div class="flex flex-wrap gap-3 fade-up">
+        <button onclick="navigateTo('shop')" class="px-8 py-4 bg-white text-brand-black font-heading text-xs uppercase tracking-[0.2em] rounded-brand hover:bg-brand-red hover:text-white transition-colors">Shop The Drop</button>
+        <button onclick="navigateTo('catalogues')" class="px-8 py-4 border border-white/30 text-white font-heading text-xs uppercase tracking-[0.2em] rounded-brand hover:border-white transition-colors btn-fill">Lookbook</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESSENTIALS SECTION HEADER -->
+  <section class="py-20 md:py-28">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-8">
+      <div class="flex items-end justify-between mb-2 fade-up">
+        <div>
+          <p class="text-brand-gold text-[10px] font-medium uppercase tracking-[0.35em] mb-3">Core Lineup</p>
+          <h2 class="font-heading text-4xl md:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-[0.9]">The<br>Essentials.</h2>
+        </div>
+      </div>
+      <p class="text-brand-grey text-sm md:text-base max-w-sm mt-6 mb-6 fade-up">4 pieces. Zero compromises. Each one engineered for the streets.</p>
+      <div class="gold-line w-16 fade-up"></div>
+    </div>
+  </section>
+
+  <!-- ESSENTIAL 01 — PHANTOM TEE -->
+  <section class="py-6 md:py-10 border-t border-brand-border">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-10 items-center fade-up">
+        <div class="lg:col-span-7 relative">
+          <span class="essential-number hidden lg:block">01</span>
+          <div class="essential-image-wrap cursor-pointer" onclick="viewProduct(1)">
+            <img id="img-essential-1" src="" alt="Phantom Tee — Black" class="w-full aspect-[4/5] object-cover ken-burns">
+          </div>
+        </div>
+        <div class="lg:col-span-5 relative z-10 lg:pl-8">
+          <div class="lg:border-l lg:border-brand-border lg:pl-10">
+            <p class="text-brand-gold text-[10px] font-medium uppercase tracking-[0.35em] mb-4">Essential 01</p>
+            <h3 class="font-heading text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tight leading-[0.9] mb-4">Phantom<br>Tee</h3>
+            <p class="text-brand-grey text-sm leading-relaxed mb-2 max-w-sm">Stark. Silent. The tee that speaks before you do. Cut from 300GSM combed cotton with a boxy, oversized drop.</p>
+            <p class="text-brand-grey text-xs mb-6">Color: Black</p>
+            <div class="flex items-center gap-4 mb-8">
+              <span class="font-heading text-2xl md:text-3xl font-bold">₹1,799</span>
+              <span class="text-xs uppercase tracking-[0.15em] text-brand-grey border border-brand-border px-3 py-1 rounded-brand">300GSM</span>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="openQuickAdd(1)" class="px-8 py-4 bg-white text-brand-black font-heading text-xs uppercase tracking-[0.2em] rounded-brand hover:bg-brand-gold hover:text-brand-black transition-colors">Add to Cart</button>
+              <button onclick="viewProduct(1)" class="px-8 py-4 border border-brand-border text-white font-heading text-xs uppercase tracking-[0.2em] rounded-brand hover:border-brand-gold transition-colors">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESSENTIAL 02 — GHOST CREW -->
+  <section class="py-6 md:py-10 border-t border-brand-border">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-10 items-center fade-up">
+        <div class="lg:col-span-5 relative z-10 lg:pr-8 order-2 lg:order-1">
+          <div class="lg:border-r lg:border-brand-border lg:pr-10 lg:text-right">
+            <p class="text-brand-gold text-[10px] font-medium uppercase tracking-[0.35em] mb-4">Essential 02</p>
+            <h3 class="font-heading text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tight leading-[0.9] mb-4">Ghost<br>Crew</h3>
+            <p class="text-brand-grey text-sm leading-relaxed mb-2 max-w-sm lg:ml-auto">Clean lines. Off-white wash. The kind of piece that makes people ask "where'd you get that?" without you saying a word.</p>
+            <p class="text-brand-grey text-xs mb-6">Color: Off-White</p>
+            <div class="flex items-center gap-4 mb-8 lg:justify-end">
+              <span class="font-heading text-2xl md:text-3xl font-bold">₹2,199</span>
+              <span class="text-xs uppercase tracking-[0.15em] text-brand-grey border border-brand-border px-3 py-1 rounded-brand">Crew Neck</span>
+            </div>
+            <div class="flex flex-wrap gap-3 lg:justify-end">
+              <button onclick="openQuickAdd(2)" class="px-8 py-4 bg-white text-brand-black font-heading text-xs uppercase tracking-[0.2em] rounded-brand hover:bg-brand-gold hover:text-brand-black transition-colors">Add to Cart</button>
+              <button onclick="viewProduct(2)" class="px-8 py-4 border border-brand-border text-white font-heading text-xs uppercase tracking-[0.2em] rounded-brand hover:border-brand-gold transition-colors">View Details</button>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-7 relative order-1 lg:order-2">
+          <span class="essential-number hidden lg:block" style="left:5%;right:auto;">02</span>
+          <div class="essential-image-wrap cursor-pointer" onclick="viewProduct(2)">
+            <img id="img-essential-2" src="" alt="Ghost Crew — Off-White" class="w-full aspect-[4/5] object-cover ken-burns">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESSENTIAL 03 — SILENT HOODIE -->
+  <section class="py-6 md:py-10 border-t border-brand-border">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-10 items-center fade-up">
+        <div class="lg:col-span-7 relative">
+          <span class="essential-number hidden lg:block">03</span>
+          <div class="essential-image-wrap cursor-pointer" onclick="viewProduct(3)">
+            <img id="img-essential-3" src="" alt="Silent Hoodie — Charcoal" class="w-full aspect-[4/5] object-cover ken-burns">
+          </div>
+        </div>
+        <div class="lg:col-span-5 relative z-10 lg:pl-8">
+          <div class="lg:border-l lg:border-brand-border lg:pl-10">
+            <p class="text-brand-gold text-[10px] font-medium uppercase tracking-[0.35em] mb-4">Essential 03</p>
+            <h3 class="font-heading text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tight leading-[0.9] mb-4">Silent<br>Hoodie</h3>
+            <p class="text-brand-grey text-sm leading-relaxed mb-2 max-w-sm">Heavyweight fleece. Kangaroo pocket. The hoodie you reach for when the temperature drops and the vibe needs to stay intact.</p>
+            <p class="text-brand-grey text-xs mb-6">Color: Charcoal</p>
+            <div class="flex items-center gap-4 mb-8">
+              <span class="font-heading text-2xl md:text-3xl font-bold">₹3,299</span>
+              <span class="text-xs uppercase tracking-[0.15em] text-brand-red border border-brand-red/30 bg-brand-red/10 px-3 py-1 rounded-brand">🔥 Selling Fast</span>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="openQuickAdd(3)" class="px-8 py-4 bg-white text-brand-black font-heading text-xs uppercase tracking-[0.2em] rounded-brand hover:bg-brand-gold hover:text-brand-black transition-colors">Add to Cart</button>
+              <button onclick="viewProduct(3)" class="px-8 py-4 border border-brand-border text-white font-heading text-xs uppercase tracking-[0.2em] rounded-brand hover:border-brand-gold transition-colors">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESSENTIAL 04 — VOID TEE -->
+  <section class="py-6 md:py-10 border-t border-brand-border">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-10 items-center fade-up">
+        <div class="lg:col-span-5 relative z-10 lg:pr-8 order-2 lg:order-1">
+          <div class="lg:border-r lg:border-brand-border lg:pr-10 lg:text-right">
+            <p class="text-brand-gold text-[10px] font-medium uppercase tracking-[0.35em] mb-4">Essential 04</p>
+            <h3 class="font-heading text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tight leading-[0.9] mb-4">Void<br>Tee</h3>
+            <p class="text-brand-grey text-sm leading-relaxed mb-2 max-w-sm lg:ml-auto">Washed grey. Lived-in feel from day one. The perfect middle finger to mass-produced basics.</p>
+            <p class="text-brand-grey text-xs mb-6">Color: Grey</p>
+            <div class="flex items-center gap-4 mb-8 lg:justify-end">
+              <span class="font-heading text-2xl md:text-3xl font-bold">₹1,799</span>
+              <span class="text-xs uppercase tracking-[0.15em] text-brand-grey border border-brand-border px-3 py-1 rounded-brand">Washed</span>
+            </div>
+            <div class="flex flex-wrap gap-3 lg:justify-end">
+              <button onclick="openQuickAdd(5)" class="px-8 py-4 bg-white text-brand-black font-heading text-xs uppercase tracking-[0.2em] rounded-brand hover:bg-brand-gold hover:text-brand-black transition-colors">Add to Cart</button>
+              <button onclick="viewProduct(5)" class="px-8 py-4 border border-brand-border text-white font-heading text-xs uppercase tracking-[0.2em] rounded-brand hover:border-brand-gold transition-colors">View Details</button>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-7 relative order-1 lg:order-2">
+          <span class="essential-number hidden lg:block" style="left:5%;right:auto;">04</span>
+          <div class="essential-image-wrap cursor-pointer" onclick="viewProduct(5)">
+            <img id="img-essential-5" src="" alt="Void Tee — Grey" class="w-full aspect-[4/5] object-cover ken-burns">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW ALL CTA -->
+  <section class="py-16 md:py-20 border-t border-brand-border">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-8 text-center fade-up">
+      <p class="text-brand-grey text-sm mb-6">That's the core. There's more where that came from.</p>
+      <button onclick="navigateTo('shop')" class="px-10 py-4 border border-white text-white font-heading text-xs uppercase tracking-[0.2em] rounded-brand hover:bg-brand-gold hover:text-brand-black hover:border-brand-gold transition-all duration-300">View All Pieces →</button>
+    </div>
+  </section>
+
+  <!-- VALUE PROPOSITIONS -->
+  <section class="border-y border-brand-border">
+    <div class="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-brand-border">
+      <div class="px-6 md:px-8 py-8 flex items-center gap-4 fade-up">
+        <i data-lucide="layers" class="w-6 h-6 text-brand-gold flex-shrink-0"></i>
+        <div>
+          <p class="font-heading text-sm uppercase tracking-wide">300GSM Heavyweight</p>
+          <p class="text-brand-grey text-xs mt-0.5">Not your flimsy mall tee.</p>
+        </div>
+      </div>
+      <div class="px-6 md:px-8 py-8 flex items-center gap-4 fade-up">
+        <i data-lucide="maximize-2" class="w-6 h-6 text-brand-gold flex-shrink-0"></i>
+        <div>
+          <p class="font-heading text-sm uppercase tracking-wide">Oversized Fit</p>
+          <p class="text-brand-grey text-xs mt-0.5">Dropped shoulders. Relaxed vibe.</p>
+        </div>
+      </div>
+      <div class="px-6 md:px-8 py-8 flex items-center gap-4 fade-up">
+        <i data-lucide="rotate-ccw" class="w-6 h-6 text-brand-gold flex-shrink-0"></i>
+        <div>
+          <p class="font-heading text-sm uppercase tracking-wide">Easy Returns</p>
+          <p class="text-brand-grey text-xs mt-0.5">Doesn't fit? Send it back in 7 days.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEST SELLERS -->
+  <section class="py-20 md:py-28">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-8">
+      <div class="flex items-end justify-between mb-10 fade-up">
+        <div>
+          <h2 class="font-heading text-3xl md:text-5xl font-bold uppercase tracking-tight">Proven On<br class="md:hidden"> The Streets.</h2>
+          <p class="text-brand-grey text-sm mt-2">Our community's top picks.</p>
+        </div>
+        <a href="#" onclick="navigateTo('shop'); return false;" class="text-xs uppercase tracking-[0.2em] text-brand-grey hover:text-brand-gold transition-colors hidden md:block">Shop All →</a>
+      </div>
+      <div id="bestsellers-scroll" class="flex gap-3 md:gap-4 overflow-x-auto hide-scrollbar snap-x snap-mandatory pb-4 -mx-6 px-6 md:mx-0 md:px-0"></div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF / UGC -->
+  <section class="py-20 md:py-28 border-t border-brand-border">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-8">
+      <div class="text-center mb-10 fade-up">
+        <h2 class="font-heading text-3xl md:text-5xl font-bold uppercase tracking-tight">The Gabru Community.</h2>
+        <a href="#" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-brand-gold hover:text-white transition-colors mt-4">
+          <i data-lucide="instagram" class="w-4 h-4"></i> @thegabru on Instagram
+        </a>
+      </div>
+      <div id="ugc-grid" class="masonry-grid fade-up"></div>
+    </div>
+  </section>
+
+  <!-- PROMO BANNER -->
+  <section class="relative bg-brand-red py-6 md:py-8">
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-gold to-transparent"></div>
+    <div class="max-w-[1400px] mx-auto px-6 md:px-8 text-center">
+      <p class="font-heading text-lg md:text-2xl uppercase tracking-wide">10% Off Your First Order. Use Code: <span class="font-bold underline underline-offset-4 decoration-brand-gold">VOGUE10</span></p>
+    </div>
+    <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-gold/40 to-transparent"></div>
+  </section>
+</div>
+
+
+<!-- ==================== PAGE: SHOP ==================== -->
+<div id="page-shop" class="page-section">
+  <div class="pt-24 pb-20 md:pb-28">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-8">
+      <div class="flex items-center justify-between mb-6 fade-up">
+        <h1 class="font-heading text-3xl md:text-5xl font-bold uppercase tracking-tight">All Pieces</h1>
+        <div class="flex items-center gap-4">
+          <span id="product-count" class="text-xs text-brand-grey uppercase tracking-wider hidden md:block">8 Items</span>
+          <select id="sort-select" onchange="renderShopGrid()" class="bg-transparent border border-brand-border text-xs uppercase tracking-wider px-3 py-2 rounded-brand text-brand-grey">
+            <option value="trending">Trending</option>
+            <option value="low-high">Price: Low-High</option>
+            <option value="high-low">Price: High-Low</option>
+            <option value="newest">Newest</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex gap-2 overflow-x-auto hide-scrollbar pb-6 -mx-6 px-6 md:mx-0 md:px-0 fade-up">
+        <button class="filter-pill active flex-shrink-0 px-4 py-2 border border-brand-border text-xs uppercase tracking-wider rounded-brand transition-all" data-filter="all" onclick="setFilter(this)">All</button>
+        <button class="filter-pill flex-shrink-0 px-4 py-2 border border-brand-border text-xs uppercase tracking-wider rounded-brand text-brand-grey transition-all" data-filter="tees" onclick="setFilter(this)">Tees</button>
+        <button class="filter-pill flex-shrink-0 px-4 py-2 border border-brand-border text-xs uppercase tracking-wider rounded-brand text-brand-grey transition-all" data-filter="hoodies" onclick="setFilter(this)">Hoodies</button>
+        <button class="filter-pill flex-shrink-0 px-4 py-2 border border-brand-border text-xs uppercase tracking-wider rounded-brand text-brand-grey transition-all" data-filter="bottoms" onclick="setFilter(this)">Bottoms</button>
+        <button class="filter-pill flex-shrink-0 px-4 py-2 border border-brand-border text-xs uppercase tracking-wider rounded-brand text-brand-grey transition-all" data-filter="accessories" onclick="setFilter(this)">Accessories</button>
+        <button class="filter-pill flex-shrink-0 px-4 py-2 border border-brand-border text-xs uppercase tracking-wider rounded-brand text-brand-grey transition-all" data-filter="xs" onclick="setFilter(this)">XS</button>
+        <button class="filter-pill flex-shrink-0 px-4 py-2 border border-brand-border text-xs uppercase tracking-wider rounded-brand text-brand-grey transition-all" data-filter="s" onclick="setFilter(this)">S</button>
+        <button class="filter-pill flex-shrink-0 px-4 py-2 border border-brand-border text-xs uppercase tracking-wider rounded-brand text-brand-grey transition-all" data-filter="m" onclick="setFilter(this)">M</button>
+        <button class="filter-pill flex-shrink-0 px-4 py-2 border border-brand-border text-xs uppercase tracking-wider rounded-brand text-brand-grey transition-all" data-filter="l" onclick="setFilter(this)">L</button>
+        <button class="filter-pill flex-shrink-0 px-4 py-2 border border-brand-border text-xs uppercase tracking-wider rounded-brand text-brand-grey transition-all" data-filter="xl" onclick="setFilter(this)">XL</button>
+        <button class="filter-pill flex-shrink-0 px-4 py-2 border border-brand-border text-xs uppercase tracking-wider rounded-brand text-brand-grey transition-all" data-filter="xxl" onclick="setFilter(this)">XXL</button>
+      </div>
+      <div id="shop-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== PAGE: CATALOGUES ==================== -->
+<div id="page-catalogues" class="page-section">
+  <div class="pt-24 pb-20 md:pb-28">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-8">
+      <div class="text-center mb-4 fade-up">
+        <p class="text-brand-gold text-[10px] font-medium uppercase tracking-[0.35em] mb-3">Visual Stories</p>
+        <h1 class="font-heading text-4xl md:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-[0.9]">Lookbooks</h1>
+        <p class="text-brand-grey text-sm mt-4 max-w-md mx-auto">Every season, a new narrative. Browse our visual archives and find your next statement.</p>
+      </div>
+      <div class="gold-line w-12 mx-auto mb-14 fade-up"></div>
+      <div id="catalogue-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"></div>
+      <div class="text-center mt-16 fade-up">
+        <p class="text-brand-grey text-xs uppercase tracking-[0.2em]">More seasons dropping soon.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== PAGE: ABOUT ==================== -->
+<div id="page-about" class="page-section">
+  <div class="pt-24 pb-20 md:pb-28">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-8">
+      <!-- Hero -->
+      <div class="relative mb-16 md:mb-24 fade-up">
+        <p class="text-brand-gold text-[10px] font-medium uppercase tracking-[0.35em] mb-3">Our Story</p>
+        <h1 class="font-heading text-4xl md:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-[0.9] mb-6">Built For<br>The Streets.</h1>
+        <div class="gold-line w-16 mb-8"></div>
+      </div>
+
+      <!-- Story Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 mb-16 md:mb-24">
+        <div class="lg:col-span-5 fade-up">
+          <img id="img-about" src="" alt="THGABRU Studio" class="w-full aspect-[4/5] object-cover rounded-brand">
+        </div>
+        <div class="lg:col-span-7 flex flex-col justify-center fade-up">
+          <p class="text-brand-grey text-sm md:text-base leading-relaxed mb-6">THGABRU was born from a simple frustration: finding a tee that actually felt premium without paying designer markups. We started in a small garage in 2023, obsessing over fabric weights, stitch counts, and fits that don't just hang — they drape.</p>
+          <p class="text-brand-grey text-sm md:text-base leading-relaxed mb-6">Every piece we make is a statement against fast fashion. We don't chase trends. We don't slap logos where they don't belong. We build staples so good you'll reach for them every single day — and they'll still look sharp after 200 washes.</p>
+          <p class="text-brand-grey text-sm md:text-base leading-relaxed">Our community is our compass. Every drop, every colorway, every decision is shaped by the people who actually wear our clothes. That's the Gabru way.</p>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 mb-16 md:mb-24 fade-up">
+        <div class="border-t border-brand-border pt-6">
+          <p class="font-heading text-3xl md:text-4xl font-bold text-brand-gold">50K+</p>
+          <p class="text-brand-grey text-xs uppercase tracking-wider mt-1">Pieces Sold</p>
+        </div>
+        <div class="border-t border-brand-border pt-6">
+          <p class="font-heading text-3xl md:text-4xl font-bold text-brand-gold">300GSM</p>
+          <p class="text-brand-grey text-xs uppercase tracking-wider mt-1">Fabric Weight</p>
+        </div>
+        <div class="border-t border-brand-border pt-6">
+          <p class="font-heading text-3xl md:text-4xl font-bold text-brand-gold">4.9★</p>
+          <p class="text-brand-grey text-xs uppercase tracking-wider mt-1">Avg. Rating</p>
+        </div>
+        <div class="border-t border-brand-border pt-6">
+          <p class="font-heading text-3xl md:text-4xl font-bold text-brand-gold">24hr</p>
+          <p class="text-brand-grey text-xs uppercase tracking-wider mt-1">Dispatch Time</p>
+        </div>
+      </div>
+
+      <!-- Values -->
+      <div class="fade-up">
+        <h2 class="font-heading text-2xl md:text-4xl font-bold uppercase tracking-tight mb-10">What We Stand For.</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+          <div class="bg-brand-card border border-brand-border rounded-brand p-6">
+            <i data-lucide="gem" class="w-6 h-6 text-brand-gold mb-4"></i>
+            <h3 class="font-heading text-base uppercase tracking-wide mb-2">Quality Over Quantity</h3>
+            <p class="text-brand-grey text-sm leading-relaxed">We make fewer pieces, better. Every fabric is tested. Every seam is checked. No compromises.</p>
+          </div>
+          <div class="bg-brand-card border border-brand-border rounded-brand p-6">
+            <i data-lucide="users" class="w-6 h-6 text-brand-gold mb-4"></i>
+            <h3 class="font-heading text-base uppercase tracking-wide mb-2">Community First</h3>
+            <p class="text-brand-grey text-sm leading-relaxed">Our customers aren't just buyers — they're collaborators. Every drop is shaped by real feedback.</p>
+          </div>
+          <div class="bg-brand-card border border-brand-border rounded-brand p-6">
+            <i data-lucide="leaf" class="w-6 h-6 text-brand-gold mb-4"></i>
+            <h3 class="font-heading text-base uppercase tracking-wide mb-2">Conscious Crafting</h3>
+            <p class="text-brand-grey text-sm leading-relaxed">Small-batch production, minimal waste, plastic-free packaging. Streetwear that doesn't cost the earth.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== PAGE: CONTACT ==================== -->
+<div id="page-contact" class="page-section">
+  <div class="pt-24 pb-20 md:pb-28">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-8">
+      <div class="mb-12 md:mb-16 fade-up">
+        <p class="text-brand-gold text-[10px] font-medium uppercase tracking-[0.35em] mb-3">Get In Touch</p>
+        <h1 class="font-heading text-4xl md:text-6xl font-bold uppercase tracking-tight leading-[0.9]">Contact.</h1>
+        <p class="text-brand-grey text-sm mt-4 max-w-md">Got a question, collab idea, or just want to say what's up? We're all ears.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-16">
+        <!-- Contact Form -->
+        <div class="lg:col-span-7 fade-up">
+          <form onsubmit="submitContact(event)" class="space-y-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label class="text-xs uppercase tracking-[0.15em] text-brand-grey mb-2 block">Name</label>
+                <input type="text" required placeholder="Your name" class="w-full bg-brand-card border border-brand-border rounded-brand px-4 py-3 text-sm placeholder:text-brand-border">
+              </div>
+              <div>
+                <label class="text-xs uppercase tracking-[0.15em] text-brand-grey mb-2 block">Email</label>
+                <input type="email" required placeholder="your@email.com" class="w-full bg-brand-card border border-brand-border rounded-brand px-4 py-3 text-sm placeholder:text-brand-border">
+              </div>
+            </div>
+            <div>
+              <label class="text-xs uppercase tracking-[0.15em] text-brand-grey mb-2 block">Subject</label>
+              <select class="w-full bg-brand-card border border-brand-border rounded-brand px-4 py-3 text-sm text-brand-grey">
+                <option>General Inquiry</option>
+                <option>Order Issue</option>
+                <option>Returns & Exchanges</option>
+                <option>Collaboration</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs uppercase tracking-[0.15em] text-brand-grey mb-2 block">Message</label>
+              <textarea required rows="5" placeholder="Tell us what's on your mind..." class="w-full bg-brand-card border border-brand-border rounded-brand px-4 py-3 text-sm placeholder:text-brand-border resize-none"></textarea>
+            </div>
+            <button type="submit" class="px-8 py-4 bg-white text-brand-black font-heading text-xs uppercase tracking-[0.2em] rounded-brand hover:bg-brand-gold hover:text-brand-black transition-colors">Send Message</button>
+          </form>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="lg:col-span-5 fade-up">
+          <div class="space-y-8">
+            <div>
+              <p class="text-xs uppercase tracking-[0.15em] text-brand-grey mb-2">Email</p>
+              <a href="mailto:hello@thgabru.com" class="text-sm hover:text-brand-gold transition-colors">hello@thgabru.com</a>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-[0.15em] text-brand-grey mb-2">Response Time</p>
+              <p class="text-sm text-brand-grey">Within 24 hours on business days</p>
+            </div>
+            <div class="gold-line"></div>
+            <div>
+              <p class="text-xs uppercase tracking-[0.15em] text-brand-grey mb-3">Follow Us</p>
+              <div class="flex gap-3">
+                <a href="#" class="w-10 h-10 border border-brand-border rounded-brand flex items-center justify-center text-brand-grey hover:text-brand-gold hover:border-brand-gold transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                <a href="#" class="w-10 h-10 border border-brand-border rounded-brand flex items-center justify-center text-brand-grey hover:text-brand-gold hover:border-brand-gold transition-colors"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                <a href="#" class="w-10 h-10 border border-brand-border rounded-brand flex items-center justify-center text-brand-grey hover:text-brand-gold hover:border-brand-gold transition-colors"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+              </div>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-[0.15em] text-brand-grey mb-3">Quick Links</p>
+              <ul class="space-y-2">
+                <li><a href="#" onclick="navigateTo('shipping'); return false;" class="text-sm text-brand-grey hover:text-brand-gold transition-colors">Shipping Info →</a></li>
+                <li><a href="#" onclick="navigateTo('returns'); return false;" class="text-sm text-brand-grey hover:text-brand-gold transition-colors">Returns & Exchanges →</a></li>
+                <li><a href="#" onclick="navigateTo('faqs'); return false;" class="text-sm text-brand-grey hover:text-brand-gold transition-colors">FAQs →</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== PAGE: SHIPPING ==================== -->
+<div id="page-shipping" class="page-section">
+  <div class="pt-24 pb-20 md:pb-28">
+    <div class="max-w-3xl mx-auto px-6 md:px-8">
+      <div class="mb-10 fade-up">
+        <button onclick="navigateTo('home')" class="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-brand-grey hover:text-brand-gold transition-colors mb-6"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back</button>
+        <p class="text-brand-gold text-[10px] font-medium uppercase tracking-[0.35em] mb-3">Delivery Info</p>
+        <h1 class="font-heading text-4xl md:text-5xl font-bold uppercase tracking-tight leading-[0.9]">Shipping.</h1>
+        <p class="text-brand-grey text-sm mt-4">Everything you need to know about getting your order.</p>
+      </div>
+
+      <div class="space-y-0 fade-up">
+        <!-- Rates -->
+        <div class="border-t border-brand-border">
+          <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" onclick="toggleAccordion(this)">
+            <div class="flex items-center gap-3"><i data-lucide="indian-rupee" class="w-4 h-4 text-brand-gold flex-shrink-0"></i><span class="font-heading text-sm uppercase tracking-wide">Rates</span></div>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-grey transition-transform flex-shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <ul class="text-brand-grey text-sm leading-relaxed pb-5 space-y-2 info-list">
+              <li><strong class="text-white">Free shipping</strong> on all orders above ₹2,499.</li>
+              <li>Flat rate of <strong class="text-white">₹99</strong> for orders under ₹2,499.</li>
+              <li>Orders to remote areas may incur an additional surcharge, calculated at checkout.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Time -->
+        <div class="border-t border-brand-border">
+          <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" onclick="toggleAccordion(this)">
+            <div class="flex items-center gap-3"><i data-lucide="clock" class="w-4 h-4 text-brand-gold flex-shrink-0"></i><span class="font-heading text-sm uppercase tracking-wide">Time</span></div>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-grey transition-transform flex-shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <ul class="text-brand-grey text-sm leading-relaxed pb-5 space-y-2 info-list">
+              <li><strong class="text-white">Handling time:</strong> 24 hours (orders placed before 2 PM IST ship same day).</li>
+              <li><strong class="text-white">Standard delivery:</strong> 3–5 business days.</li>
+              <li><strong class="text-white">Express delivery:</strong> 1–2 business days (available in select metro cities).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Methods -->
+        <div class="border-t border-brand-border">
+          <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" onclick="toggleAccordion(this)">
+            <div class="flex items-center gap-3"><i data-lucide="truck" class="w-4 h-4 text-brand-gold flex-shrink-0"></i><span class="font-heading text-sm uppercase tracking-wide">Methods & Carriers</span></div>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-grey transition-transform flex-shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <ul class="text-brand-grey text-sm leading-relaxed pb-5 space-y-2 info-list">
+              <li><strong class="text-white">Standard:</strong> Delivered via BlueDart / DTDC.</li>
+              <li><strong class="text-white">Express:</strong> Delivered via FedEx / Delhivery Express.</li>
+              <li>Carrier is selected automatically based on your pincode for fastest delivery.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tracking -->
+        <div class="border-t border-brand-border">
+          <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" onclick="toggleAccordion(this)">
+            <div class="flex items-center gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-brand-gold flex-shrink-0"></i><span class="font-heading text-sm uppercase tracking-wide">Tracking</span></div>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-grey transition-transform flex-shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <ul class="text-brand-grey text-sm leading-relaxed pb-5 space-y-2 info-list">
+              <li>A tracking link is sent via <strong class="text-white">SMS and email</strong> as soon as your order ships.</li>
+              <li>Updates occur at each checkpoint: picked up, in transit, out for delivery, delivered.</li>
+              <li>You can also track your order on the carrier's website using your AWB number.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Exceptions -->
+        <div class="border-t border-brand-border">
+          <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" onclick="toggleAccordion(this)">
+            <div class="flex items-center gap-3"><i data-lucide="alert-triangle" class="w-4 h-4 text-brand-gold flex-shrink-0"></i><span class="font-heading text-sm uppercase tracking-wide">Exceptions</span></div>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-grey transition-transform flex-shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <ul class="text-brand-grey text-sm leading-relaxed pb-5 space-y-2 info-list">
+              <li><strong class="text-white">P.O. Boxes:</strong> We cannot deliver to P.O. Boxes — a physical address is required.</li>
+              <li><strong class="text-white">Remote areas:</strong> Deliveries to Northeast India, J&K, and island territories may take 7–10 business days.</li>
+              <li><strong class="text-white">Holiday delays:</strong> Orders placed during major holidays (Diwali, Holi, etc.) may see 1–2 extra days.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- International -->
+        <div class="border-t border-brand-border border-b">
+          <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" onclick="toggleAccordion(this)">
+            <div class="flex items-center gap-3"><i data-lucide="globe" class="w-4 h-4 text-brand-gold flex-shrink-0"></i><span class="font-heading text-sm uppercase tracking-wide">International Shipping</span></div>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-grey transition-transform flex-shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <ul class="text-brand-grey text-sm leading-relaxed pb-5 space-y-2 info-list">
+              <li>International shipping is available to <strong class="text-white">select countries</strong> (US, UK, Canada, UAE, Australia, Singapore).</li>
+              <li><strong class="text-white">Customs and duties:</strong> International orders may be subject to import duties and taxes levied by the destination country. These charges are the buyer's responsibility and are not included in the product price or shipping cost.</li>
+              <li>International delivery typically takes <strong class="text-white">7–14 business days</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== PAGE: RETURNS ==================== -->
+<div id="page-returns" class="page-section">
+  <div class="pt-24 pb-20 md:pb-28">
+    <div class="max-w-3xl mx-auto px-6 md:px-8">
+      <div class="mb-10 fade-up">
+        <button onclick="navigateTo('home')" class="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-brand-grey hover:text-brand-gold transition-colors mb-6"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back</button>
+        <p class="text-brand-gold text-[10px] font-medium uppercase tracking-[0.35em] mb-3">No-Hassle Policy</p>
+        <h1 class="font-heading text-4xl md:text-5xl font-bold uppercase tracking-tight leading-[0.9]">Returns & Exchanges.</h1>
+        <p class="text-brand-grey text-sm mt-4">We want you to love what you ordered. If not, here's how we make it right.</p>
+      </div>
+
+      <div class="space-y-0 fade-up">
+        <!-- Return Window -->
+        <div class="border-t border-brand-border">
+          <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" onclick="toggleAccordion(this)">
+            <div class="flex items-center gap-3"><i data-lucide="calendar" class="w-4 h-4 text-brand-gold flex-shrink-0"></i><span class="font-heading text-sm uppercase tracking-wide">Return Window</span></div>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-grey transition-transform flex-shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <p class="text-brand-grey text-sm leading-relaxed pb-5">You have <strong class="text-white">7 days</strong> from the date of delivery to initiate a return. The item must be unused, unwashed, and in its original condition with all tags attached and original packaging intact.</p>
+          </div>
+        </div>
+
+        <!-- Item Conditions -->
+        <div class="border-t border-brand-border">
+          <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" onclick="toggleAccordion(this)">
+            <div class="flex items-center gap-3"><i data-lucide="check-square" class="w-4 h-4 text-brand-gold flex-shrink-0"></i><span class="font-heading text-sm uppercase tracking-wide">Item Conditions</span></div>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-grey transition-transform flex-shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <ul class="text-brand-grey text-sm leading-relaxed pb-5 space-y-2 info-list">
+              <li>Must be <strong class="text-white">unused and unwashed</strong> — no wear, no odors, no stains.</li>
+              <li>All <strong class="text-white">original tags</strong> must be attached.</li>
+              <li>Must be in <strong class="text-white">original packaging</strong> (polybag, box if applicable).</li>
+              <li>Items with custom alterations, hemming, or modifications are <strong class="text-white">not eligible</strong> for return.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- How to Initiate -->
+        <div class="border-t border-brand-border">
+          <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" onclick="toggleAccordion(this)">
+            <div class="flex items-center gap-3"><i data-lucide="list-ordered" class="w-4 h-4 text-brand-gold flex-shrink-0"></i><span class="font-heading text-sm uppercase tracking-wide">How to Initiate a Return</span></div>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-grey transition-transform flex-shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <ol class="text-brand-grey text-sm leading-relaxed pb-5 space-y-3 list-decimal list-inside">
+              <li>Email us at <strong class="text-white">hello@thgabru.com</strong> with your order number and reason for return.</li>
+              <li>Our team will review your request within <strong class="text-white">24 hours</strong> and share a return shipping label if approved.</li>
+              <li>Pack the item securely and hand it over to the pickup partner at your doorstep.</li>
+              <li>Once we receive and inspect the item, your refund/exchange will be processed within <strong class="text-white">5–7 business days</strong>.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Return Shipping Cost -->
+        <div class="border-t border-brand-border">
+          <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" onclick="toggleAccordion(this)">
+            <div class="flex items-center gap-3"><i data-lucide="package" class="w-4 h-4 text-brand-gold flex-shrink-0"></i><span class="font-heading text-sm uppercase tracking-wide">Return Shipping Cost</span></div>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-grey transition-transform flex-shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <p class="text-brand-grey text-sm leading-relaxed pb-5"><strong class="text-white">Reverse shipping is free</strong> for all quality-related returns (wrong item, defective product, size mismatch). For change-of-mind returns, a flat fee of <strong class="text-white">₹99</strong> will be deducted from your refund amount.</p>
+          </div>
+        </div>
+
+        <!-- Refund Method -->
+        <div class="border-t border-brand-border">
+          <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" onclick="toggleAccordion(this)">
+            <div class="flex items-center gap-3"><i data-lucide="wallet" class="w-4 h-4 text-brand-gold flex-shrink-0"></i><span class="font-heading text-sm uppercase tracking-wide">Refund Method</span></div>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-grey transition-transform flex-shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <p class="text-brand-grey text-sm leading-relaxed pb-5">Refunds are processed to your <strong class="text-white">original payment method</strong> (UPI, card, net banking). Please allow <strong class="text-white">5–7 business days</strong> for the amount to reflect in your account after we receive the returned item. Alternatively, you can opt for <strong class="text-white">store credit</strong> which is issued instantly and never expires.</p>
+          </div>
+        </div>
+
+        <!-- Exchanges -->
+        <div class="border-t border-brand-border border-b">
+          <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" onclick="toggleAccordion(this)">
+            <div class="flex items-center gap-3"><i data-lucide="repeat" class="w-4 h-4 text-brand-gold flex-shrink-0"></i><span class="font-heading text-sm uppercase tracking-wide">Exchanges</span></div>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-grey transition-transform flex-shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <p class="text-brand-grey text-sm leading-relaxed pb-5">Yes, we offer exchanges for <strong class="text-white">different sizes or colors</strong> of the same product, subject to availability. To request an exchange, email <strong class="text-white">hello@thgabru.com</strong> with your order number and desired size/color. If the requested variant is out of stock, we'll offer a store credit or full refund instead. Exchanges follow the same 7-day window and item conditions as returns.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== PAGE: FAQs ==================== -->
+<div id="page-faqs" class="page-section">
+  <div class="pt-24 pb-20 md:pb-28">
+    <div class="max-w-3xl mx-auto px-6 md:px-8">
+      <div class="mb-10 fade-up">
+        <button onclick="navigateTo('home')" class="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-brand-grey hover:text-brand-gold transition-colors mb-6"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back</button>
+        <p class="text-brand-gold text-[10px] font-medium uppercase tracking-[0.35em] mb-3">Help Center</p>
+        <h1 class="font-heading text-4xl md:text-5xl font-bold uppercase tracking-tight leading-[0.9]">FAQs.</h1>
+        <p class="text-brand-grey text-sm mt-4">Quick answers to the questions we get most.</p>
+      </div>
+
+      <div class="space-y-0 fade-up">
+        <div class="border-t border-brand-border">
+          <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" onclick="toggleAccordion(this)">
+            <span class="font-heading text-sm uppercase tracking-wide pr-4">What fabric do you use?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-grey transition-transform flex-shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <p class="text-brand-grey text-sm leading-relaxed pb-5">All our tees are made from <strong class="text-white">100% combed cotton, 300GSM</strong>. Our hoodies use a heavyweight fleece blend. Every fabric is pre-shrunk and tested for durability, colorfastness, and hand feel before it goes into production.</p>
+          </div>
+        </div>
+
+        <div class="border-t border-brand-border">
+          <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" onclick="toggleAccordion(this)">
+            <span class="font-heading text-sm uppercase tracking-wide pr-4">What does "oversized fit" mean?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-grey transition-transform flex-shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <p class="text-brand-grey text-sm leading-relaxed pb-5">Our oversized fit features a <strong class="text-white">boxy silhouette with dropped shoulders</strong> and a longer body length. It's designed to look relaxed without being baggy. We recommend going with your regular size for the intended drop. If you prefer a more fitted look, size down one.</p>
+          </div>
+        </div>
+
+        <div class="border-t border-brand-border">
+          <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" onclick="toggleAccordion(this)">
+            <span class="font-heading text-sm uppercase tracking-wide pr-4">Will the tee shrink after washing?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-grey transition-transform flex-shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <p class="text-brand-grey text-sm leading-relaxed pb-5">No. Our fabrics are <strong class="text-white">pre-shrunk</strong> during the manufacturing process. Follow our care instructions (cold wash, inside out, no bleach) and your tee will maintain its shape and size wash after wash.</p>
+          </div>
+        </div>
+
+        <div class="border-t border-brand-border">
+          <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" onclick="toggleAccordion(this)">
+            <span class="font-heading text-sm uppercase tracking-wide pr-4">How do I track my order?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-grey transition-transform flex-shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <p class="text-brand-grey text-sm leading-relaxed pb-5">Once your order ships, you'll receive a <strong class="text-white">tracking number via SMS and email</strong>. You can use this to track your package on the carrier's website. If you haven't received tracking within 48 hours of placing your order, email us at hello@thgabru.com.</p>
+          </div>
+        </div>
+
+        <div class="border-t border-brand-border">
+          <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" onclick="toggleAccordion(this)">
+            <span class="font-heading text-sm uppercase tracking-wide pr-4">Can I exchange for a different size or color?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-grey transition-transform flex-shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <p class="text-brand-grey text-sm leading-relaxed pb-5">Yes. You can exchange for a <strong class="text-white">different size or color</strong> of the same product within 7 days of delivery, as long as the item is unused with tags attached. Email hello@thgabru.com with your order number and desired variant. Subject to availability.</p>
+          </div>
+        </div>
+
+        <div class="border-t border-brand-border">
+          <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" onclick="toggleAccordion(this)">
+            <span class="font-heading text-sm uppercase tracking-wide pr-4">Do you ship internationally?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-grey transition-transform flex-shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <p class="text-brand-grey text-sm leading-relaxed pb-5">Yes, we ship to <strong class="text-white">US, UK, Canada, UAE, Australia, and Singapore</strong>. International orders typically arrive in 7–14 business days. Note that import duties and taxes are the buyer's responsibility and are not included in our pricing.</p>
+          </div>
+        </div>
+
+        <div class="border-t border-brand-border">
+          <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" onclick="toggleAccordion(this)">
+            <span class="font-heading text-sm uppercase tracking-wide pr-4">What payment methods do you accept?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-grey transition-transform flex-shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <p class="text-brand-grey text-sm leading-relaxed pb-5">We accept <strong class="text-white">UPI (GPay, PhonePe, Paytm), Credit/Debit Cards (Visa, Mastercard, RuPay)</strong>, and <strong class="text-white">Cash on Delivery</strong> (₹50 fee applies to COD orders). All online payments are processed securely through encrypted gateways.</p>
+          </div>
+        </div>
+
+        <div class="border-t border-brand-border border-b">
+          <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" onclick="toggleAccordion(this)">
+            <span class="font-heading text-sm uppercase tracking-wide pr-4">How do I use a promo code?</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-grey transition-transform flex-shrink-0"></i>
+          </button>
+          <div class="accordion-content">
+            <p class="text-brand-grey text-sm leading-relaxed pb-5">Enter your promo code in the <strong class="text-white">"Promo Code" field on the cart page</strong> and click "Apply." The discount will be reflected in your order summary immediately. Only one promo code can be used per order. Promo codes cannot be combined with other offers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== PAGE: PRODUCT ==================== -->
+<div id="page-product" class="page-section">
+  <div class="pt-16 pb-28">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-8 pt-4 mb-4">
+      <button onclick="navigateTo('shop')" class="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-brand-grey hover:text-brand-gold transition-colors">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i> Back
+      </button>
+    </div>
+    <div class="relative">
+      <div id="pdp-gallery" class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar"></div>
+      <div id="pdp-dots" class="flex justify-center gap-2 mt-4"></div>
+    </div>
+    <div class="fixed bottom-0 left-0 right-0 bg-brand-card border-t border-brand-border z-50 md:relative md:bg-transparent md:border-0 md:z-auto" id="pdp-sticky-bar">
+      <div class="max-w-[1400px] mx-auto px-6 md:px-8 py-5 md:py-8">
+        <div class="md:max-w-xl">
+          <h1 id="pdp-name" class="font-heading text-2xl md:text-4xl font-bold uppercase tracking-tight"></h1>
+          <p id="pdp-price" class="text-brand-gold font-semibold text-lg mt-1"></p>
+          <p class="text-xs uppercase tracking-[0.15em] text-brand-grey mt-4 mb-2">Size</p>
+          <div class="flex items-center gap-2 flex-wrap mb-4">
+            <div id="pdp-sizes" class="flex flex-wrap gap-2"></div>
+            <button onclick="openSizeGuide()" class="text-xs uppercase tracking-wider text-brand-grey hover:text-brand-gold underline underline-offset-2 transition-colors ml-2">Size Guide</button>
+          </div>
+          <button id="pdp-add-btn" onclick="pdpAddToCart()" class="w-full md:w-auto md:min-w-[300px] py-4 bg-white text-brand-black font-heading text-sm uppercase tracking-[0.15em] rounded-brand hover:bg-brand-gold hover:text-brand-black transition-colors disabled:opacity-30 disabled:cursor-not-allowed" disabled>Add to Cart</button>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-[1400px] mx-auto px-6 md:px-8 pb-32 md:pb-8">
+      <div class="border-t border-brand-border md:max-w-xl">
+        <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" onclick="toggleAccordion(this)">
+          <span class="font-heading text-sm uppercase tracking-wide">Fit & Fabric</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-brand-grey transition-transform"></i>
+        </button>
+        <div class="accordion-content">
+          <p class="text-brand-grey text-sm leading-relaxed pb-5">Cut from 100% premium 300GSM combed cotton. Boxy, oversized fit with dropped shoulders. Pre-shrunk fabric that holds its shape wash after wash. Model is 6'0" wearing size M.</p>
+        </div>
+      </div>
+      <div class="border-t border-brand-border md:max-w-xl">
+        <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" onclick="toggleAccordion(this)">
+          <span class="font-heading text-sm uppercase tracking-wide">Shipping</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-brand-grey transition-transform"></i>
+        </button>
+        <div class="accordion-content">
+          <p class="text-brand-grey text-sm leading-relaxed pb-5">Dispatched within 24 hours. Delivered in 3-5 business days across India. Free shipping on orders above ₹2,499. <a href="#" onclick="navigateTo('shipping'); return false;" class="text-brand-gold hover:underline">Full shipping details →</a></p>
+        </div>
+      </div>
+      <div class="border-t border-brand-border md:max-w-xl">
+        <button class="accordion-trigger w-full flex items-center justify-between py-5 text-left" onclick="toggleAccordion(this)">
+          <span class="font-heading text-sm uppercase tracking-wide">Care Instructions</span>
+          <i data-lucide="chevron-down" class="w-4 h-4 text-brand-grey transition-transform"></i>
+        </button>
+        <div class="accordion-content">
+          <p class="text-brand-grey text-sm leading-relaxed pb-5">Machine wash cold. Turn inside out. Do not bleach. Tumble dry low. Iron on reverse if needed.</p>
+        </div>
+      </div>
+      <div class="flex gap-6 py-8 md:max-w-xl fade-up">
+        <div class="flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-brand-gold"></i><span class="text-xs text-brand-grey">Secure Checkout</span></div>
+        <div class="flex items-center gap-2"><i data-lucide="rotate-ccw" class="w-4 h-4 text-brand-gold"></i><span class="text-xs text-brand-grey">Easy Returns</span></div>
+        <div class="flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-brand-gold"></i><span class="text-xs text-brand-grey">Premium Quality</span></div>
+      </div>
+      <div class="border-t border-brand-border pt-8 md:max-w-xl fade-up">
+        <h3 class="font-heading text-lg uppercase tracking-tight mb-6">Rated 4.9/5 Based On 142 Reviews</h3>
+        <div class="flex gap-1 mb-4">
+          <i data-lucide="star" class="w-4 h-4 star-gold"></i><i data-lucide="star" class="w-4 h-4 star-gold"></i><i data-lucide="star" class="w-4 h-4 star-gold"></i><i data-lucide="star" class="w-4 h-4 star-gold"></i><i data-lucide="star" class="w-4 h-4 star-gold"></i>
+        </div>
+        <div class="space-y-4">
+          <div class="bg-brand-card border border-brand-border rounded-brand p-4">
+            <div class="flex items-center justify-between mb-2"><span class="text-sm font-medium">Rahul K.</span><span class="text-xs text-brand-grey">Verified Purchase</span></div>
+            <div class="flex gap-0.5 mb-2"><i data-lucide="star" class="w-3 h-3 star-gold"></i><i data-lucide="star" class="w-3 h-3 star-gold"></i><i data-lucide="star" class="w-3 h-3 star-gold"></i><i data-lucide="star" class="w-3 h-3 star-gold"></i><i data-lucide="star" class="w-3 h-3 star-gold"></i></div>
+            <p class="text-brand-grey text-sm">Best oversized tee I own. The weight of the fabric is insane. Dropped shoulders hit perfect.</p>
+          </div>
+          <div class="bg-brand-card border border-brand-border rounded-brand p-4">
+            <div class="flex items-center justify-between mb-2"><span class="text-sm font-medium">Arjun S.</span><span class="text-xs text-brand-grey">Verified Purchase</span></div>
+            <div class="flex gap-0.5 mb-2"><i data-lucide="star" class="w-3 h-3 star-gold"></i><i data-lucide="star" class="w-3 h-3 star-gold"></i><i data-lucide="star" class="w-3 h-3 star-gold"></i><i data-lucide="star" class="w-3 h-3 star-gold"></i><i data-lucide="star" class="w-3 h-3 star-gold"></i></div>
+            <p class="text-brand-grey text-sm">Washed 5 times already — no shrinkage, no colour fade. This is the real deal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== PAGE: CART ==================== -->
+<div id="page-cart" class="page-section">
+  <div class="pt-24 pb-32 md:pb-40">
+    <div class="max-w-[1400px] mx-auto px-6 md:px-8">
+      <h1 class="font-heading text-3xl md:text-5xl font-bold uppercase tracking-tight mb-8 fade-up">Your Cart <span id="cart-count-header" class="text-brand-grey"></span></h1>
+      <div id="cart-empty" class="hidden text-center py-20 fade-up">
+        <i data-lucide="shopping-bag" class="w-12 h-12 text-brand-border mx-auto mb-4"></i>
+        <p class="text-brand-grey text-lg mb-6">Your cart is empty</p>
+        <button onclick="navigateTo('shop')" class="px-8 py-4 bg-white text-brand-black font-heading text-xs uppercase tracking-[0.2em] rounded-brand hover:bg-brand-gold hover:text-brand-black transition-colors">Shop Now</button>
+      </div>
+      <div id="cart-content" class="md:grid md:grid-cols-12 md:gap-12">
+        <div class="md:col-span-7"><div id="cart-items" class="space-y-0"></div></div>
+        <div class="md:col-span-5 mt-10 md:mt-0">
+          <div class="bg-brand-card border border-brand-border rounded-brand p-6 sticky top-24">
+            <h3 class="font-heading text-lg uppercase tracking-tight mb-6">Order Summary</h3>
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between"><span class="text-brand-grey">Subtotal</span><span id="cart-subtotal">₹0</span></div>
+              <div class="flex justify-between"><span class="text-brand-grey">Shipping</span><span class="text-brand-grey text-xs">Calculated at checkout</span></div>
+              <div id="cart-discount-row" class="flex justify-between hidden"><span class="text-brand-gold">Discount</span><span id="cart-discount" class="text-brand-gold">-₹0</span></div>
+            </div>
+            <div class="mt-6 pt-6 border-t border-brand-border">
+              <p class="text-xs uppercase tracking-[0.15em] text-brand-grey mb-3">Promo Code</p>
+              <div class="flex gap-2">
+                <input type="text" id="promo-input" placeholder="Enter code" class="flex-1 bg-brand-black border border-brand-border rounded-brand px-4 py-2.5 text-sm placeholder:text-brand-border">
+                <button onclick="applyPromo()" class="px-4 py-2.5 border border-brand-border text-xs uppercase tracking-wider rounded-brand text-brand-grey hover:border-brand-gold hover:text-brand-gold transition-colors">Apply</button>
+              </div>
+              <p id="promo-msg" class="text-xs mt-2 hidden"></p>
+            </div>
+            <button onclick="navigateTo('checkout')" id="cart-checkout-btn" class="w-full mt-6 py-4 bg-brand-red text-white font-heading text-sm uppercase tracking-[0.15em] rounded-brand hover:bg-red-600 transition-colors">Proceed to Checkout</button>
+            <button onclick="navigateTo('shop')" class="w-full mt-3 py-3 text-xs uppercase tracking-[0.2em] text-brand-grey hover:text-brand-gold transition-colors">Continue Shopping</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== PAGE: CHECKOUT ==================== -->
+<div id="page-checkout" class="page-section">
+  <div class="bg-white text-gray-900 min-h-screen">
+    <div class="max-w-2xl mx-auto px-6 py-8">
+      <div class="flex items-center justify-between mb-10">
+        <button onclick="navigateTo('cart')" class="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-gray-400 hover:text-gray-900 transition-colors"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back</button>
+        <a href="#" onclick="navigateTo('home'); return false;" class="font-heading text-xl font-bold tracking-tight text-gray-900">THGABRU</a>
+        <div class="w-16"></div>
+      </div>
+      <form id="checkout-form" onsubmit="placeOrder(event)">
+        <div class="mb-8">
+          <h2 class="font-heading text-lg uppercase tracking-tight text-gray-900 mb-5">Contact</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input type="tel" placeholder="Phone Number" required class="w-full border border-gray-200 rounded-brand px-4 py-3 text-sm placeholder:text-gray-400">
+            <input type="email" placeholder="Email" required class="w-full border border-gray-200 rounded-brand px-4 py-3 text-sm placeholder:text-gray-400">
+          </div>
+        </div>
+        <div class="mb-8">
+          <h2 class="font-heading text-lg uppercase tracking-tight text-gray-900 mb-5">Shipping Address</h2>
+          <div class="space-y-4">
+            <input type="text" placeholder="Full Name" required class="w-full border border-gray-200 rounded-brand px-4 py-3 text-sm placeholder:text-gray-400">
+            <input type="text" placeholder="Address Line 1" required class="w-full border border-gray-200 rounded-brand px-4 py-3 text-sm placeholder:text-gray-400">
+            <input type="text" placeholder="Address Line 2 (Optional)" class="w-full border border-gray-200 rounded-brand px-4 py-3 text-sm placeholder:text-gray-400">
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+              <input type="text" placeholder="City" required class="w-full border border-gray-200 rounded-brand px-4 py-3 text-sm placeholder:text-gray-400">
+              <input type="text" placeholder="State" required class="w-full border border-gray-200 rounded-brand px-4 py-3 text-sm placeholder:text-gray-400">
+              <input type="text" placeholder="Pincode" required class="w-full border border-gray-200 rounded-brand px-4 py-3 text-sm placeholder:text-gray-400" maxlength="6" pattern="[0-9]{6}">
+            </div>
+          </div>
+        </div>
+        <div class="mb-8">
+          <h2 class="font-heading text-lg uppercase tracking-tight text-gray-900 mb-5">Payment Method</h2>
+          <div class="space-y-3">
+            <label class="flex items-center gap-3 border border-gray-200 rounded-brand p-4 cursor-pointer hover:border-gray-400 transition-colors has-[:checked]:border-gray-900 has-[:checked]:bg-gray-50">
+              <input type="radio" name="payment" value="upi" checked class="accent-gray-900">
+              <div><p class="text-sm font-medium">UPI</p><p class="text-xs text-gray-400">GPay / PhonePe / Paytm</p></div>
+            </label>
+            <label class="flex items-center gap-3 border border-gray-200 rounded-brand p-4 cursor-pointer hover:border-gray-400 transition-colors has-[:checked]:border-gray-900 has-[:checked]:bg-gray-50">
+              <input type="radio" name="payment" value="card" class="accent-gray-900">
+              <div><p class="text-sm font-medium">Credit / Debit Card</p><p class="text-xs text-gray-400">Visa, Mastercard, RuPay</p></div>
+            </label>
+            <label class="flex items-center gap-3 border border-gray-200 rounded-brand p-4 cursor-pointer hover:border-gray-400 transition-colors has-[:checked]:border-gray-900 has-[:checked]:bg-gray-50">
+              <input type="radio" name="payment" value="cod" class="accent-gray-900">
+              <div><p class="text-sm font-medium">Cash on Delivery</p><p class="text-xs text-red-500">+₹50 fee</p></div>
+            </label>
+          </div>
+        </div>
+        <div class="mb-8 border border-gray-200 rounded-brand overflow-hidden">
+          <button type="button" onclick="toggleCheckoutSummary()" class="w-full flex items-center justify-between p-4 text-left">
+            <span class="font-heading text-sm uppercase tracking-wide text-gray-900">Order Summary (<span id="checkout-item-count">0</span>)</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 transition-transform" id="checkout-summary-chevron"></i>
+          </button>
+          <div id="checkout-summary-content" class="hidden border-t border-gray-200">
+            <div id="checkout-items" class="p-4 space-y-3"></div>
+            <div class="px-4 pb-4 space-y-2 text-sm">
+              <div class="flex justify-between"><span class="text-gray-400">Subtotal</span><span id="checkout-subtotal">₹0</span></div>
+              <div class="flex justify-between"><span class="text-gray-400">Shipping</span><span class="text-gray-400 text-xs">Free above ₹2,499</span></div>
+              <div id="checkout-discount-row" class="flex justify-between hidden"><span class="text-amber-600">Discount</span><span id="checkout-discount" class="text-amber-600">-₹0</span></div>
+              <div id="checkout-cod-fee-row" class="flex justify-between hidden"><span class="text-gray-400">COD Fee</span><span>₹50</span></div>
+              <div class="flex justify-between font-bold text-base pt-2 border-t border-gray-100"><span>Total</span><span id="checkout-total">₹0</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="text-xs text-gray-400 text-center mb-6 flex items-center justify-center gap-1"><i data-lucide="lock" class="w-3 h-3"></i> Your data is encrypted and secure.</p>
+        <button type="submit" id="place-order-btn" class="w-full py-4 bg-gray-900 text-white font-heading text-sm uppercase tracking-[0.15em] rounded-brand hover:bg-gray-800 transition-colors">Place Order — <span id="checkout-total-btn">₹0</span></button>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== PAGE: ORDER CONFIRMATION ==================== -->
+<div id="page-confirmation" class="page-section">
+  <div class="min-h-screen flex items-center justify-center px-6">
+    <div class="text-center">
+      <div class="order-success-check mx-auto mb-8"><i data-lucide="check" class="w-10 h-10 text-white"></i></div>
+      <h1 class="font-heading text-3xl md:text-5xl font-bold uppercase tracking-tight mb-4">Order Placed.</h1>
+      <p class="text-brand-grey text-sm max-w-sm mx-auto mb-8">Your statement is on its way. You'll receive a confirmation on your email and phone shortly.</p>
+      <button onclick="navigateTo('home')" class="px-8 py-4 bg-brand-gold text-brand-black font-heading text-xs uppercase tracking-[0.2em] rounded-brand hover:bg-white transition-colors">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== FOOTER ==================== -->
+<footer id="main-footer" class="bg-brand-dark border-t border-brand-border">
+  <div class="max-w-[1400px] mx-auto px-6 md:px-8 py-16 md:py-20">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+      <div class="lg:col-span-1">
+        <a href="#" onclick="navigateTo('home'); return false;" class="font-heading text-2xl font-bold tracking-tight">THGABRU</a>
+        <p class="text-brand-grey text-sm mt-4 mb-5">Join the list. Get early access.</p>
+        <div class="flex">
+          <input type="email" placeholder="your@email.com" class="flex-1 bg-brand-black border border-brand-border rounded-l-brand px-4 py-2.5 text-sm placeholder:text-brand-border">
+          <button onclick="showToast('You\'re in. Welcome to the family.', 'success')" class="px-5 py-2.5 border border-brand-gold text-brand-gold font-heading text-xs uppercase tracking-wider rounded-r-brand hover:bg-brand-gold hover:text-brand-black transition-colors">Join</button>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-heading text-xs uppercase tracking-[0.25em] text-brand-grey mb-5">Quick Links</h4>
+        <ul class="space-y-3">
+          <li><a href="#" onclick="navigateTo('shop'); return false;" class="text-sm text-brand-grey hover:text-brand-gold transition-colors">Shop</a></li>
+          <li><a href="#" onclick="navigateTo('catalogues'); return false;" class="text-sm text-brand-grey hover:text-brand-gold transition-colors">Lookbook</a></li>
+          <li><a href="#" onclick="navigateTo('about'); return false;" class="text-sm text-brand-grey hover:text-brand-gold transition-colors">About</a></li>
+          <li><a href="#" onclick="navigateTo('contact'); return false;" class="text-sm text-brand-grey hover:text-brand-gold transition-colors">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-heading text-xs uppercase tracking-[0.25em] text-brand-grey mb-5">Help</h4>
+        <ul class="space-y-3">
+          <li><a href="#" onclick="navigateTo('shipping'); return false;" class="text-sm text-brand-grey hover:text-brand-gold transition-colors">Shipping</a></li>
+          <li><a href="#" onclick="navigateTo('returns'); return false;" class="text-sm text-brand-grey hover:text-brand-gold transition-colors">Returns</a></li>
+          <li><a href="#" onclick="openSizeGuide(); return false;" class="text-sm text-brand-grey hover:text-brand-gold transition-colors">Size Guide</a></li>
+          <li><a href="#" onclick="navigateTo('faqs'); return false;" class="text-sm text-brand-grey hover:text-brand-gold transition-colors">FAQs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-heading text-xs uppercase tracking-[0.25em] text-brand-grey mb-5">Follow Us</h4>
+        <div class="flex gap-4">
+          <a href="#" class="w-10 h-10 border border-brand-border rounded-brand flex items-center justify-center text-brand-grey hover:text-brand-gold hover:border-brand-gold transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+          <a href="#" class="w-10 h-10 border border-brand-border rounded-brand flex items-center justify-center text-brand-grey hover:text-brand-gold hover:border-brand-gold transition-colors"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+          <a href="#" class="w-10 h-10 border border-brand-border rounded-brand flex items-center justify-center text-brand-grey hover:text-brand-gold hover:border-brand-gold transition-colors"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-16 pt-8 border-t border-brand-border flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-xs text-brand-grey">© 2024 THGABRU. All rights reserved.</p>
+      <div class="flex gap-6">
+        <a href="#" class="text-xs text-brand-grey hover:text-brand-gold transition-colors">Terms</a>
+        <a href="#" class="text-xs text-brand-grey hover:text-brand-gold transition-colors">Privacy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════
+   IMAGE CONFIGURATION
+   ────────────────────
+   ✱  CHANGE ALL IMAGES HERE  ✱
+   Every image in the entire site is controlled from this single object.
+   Swap any URL below — it updates everywhere automatically.
+   ═══════════════════════════════════════════════════════════════════ */
+const IMAGE_CONFIG = {
+
+  hero: 'https://static.vecteezy.com/system/resources/thumbnails/028/252/048/small_2x/men-s-t-shirt-realistic-mockup-in-different-colors-ai-generated-photo.jpg',
+
+  essentials: {
+    phantom:  'https://picsum.photos/seed/gabru1/900/1100.jpg',
+    ghost:    'https://picsum.photos/seed/gabru2/900/1100.jpg',
+    silent:   'https://picsum.photos/seed/gabru3/900/1100.jpg',
+    void:     'https://picsum.photos/seed/gabru5/900/1100.jpg',
+  },
+
+  /* About page hero image */
+  about: 'https://picsum.photos/seed/gabru-about/900/1100.jpg',
+
+  products: {
+    1: ['https://picsum.photos/seed/gabru1/800/1000.jpg',  'https://picsum.photos/seed/gabru1b/800/1000.jpg', 'https://picsum.photos/seed/gabru1c/800/1000.jpg'],
+    2: ['https://picsum.photos/seed/gabru2/800/1000.jpg',  'https://picsum.photos/seed/gabru2b/800/1000.jpg', 'https://picsum.photos/seed/gabru2c/800/1000.jpg'],
+    3: ['https://picsum.photos/seed/gabru3/800/1000.jpg',  'https://picsum.photos/seed/gabru3b/800/1000.jpg', 'https://picsum.photos/seed/gabru3c/800/1000.jpg'],
+    4: ['https://picsum.photos/seed/gabru4/800/1000.jpg',  'https://picsum.photos/seed/gabru4b/800/1000.jpg', 'https://picsum.photos/seed/gabru4c/800/1000.jpg'],
+    5: ['https://picsum.photos/seed/gabru5/800/1000.jpg',  'https://picsum.photos/seed/gabru5b/800/1000.jpg', 'https://picsum.photos/seed/gabru5c/800/1000.jpg'],
+    6: ['https://picsum.photos/seed/gabru6/800/1000.jpg',  'https://picsum.photos/seed/gabru6b/800/1000.jpg', 'https://picsum.photos/seed/gabru6c/800/1000.jpg'],
+    7: ['https://picsum.photos/seed/gabru7/800/1000.jpg',  'https://picsum.photos/seed/gabru7b/800/1000.jpg', 'https://picsum.photos/seed/gabru7c/800/1000.jpg'],
+    8: ['https://picsum.photos/seed/gabru8/800/1000.jpg',  'https://picsum.photos/seed/gabru8b/800/1000.jpg', 'https://picsum.photos/seed/gabru8c/800/1000.jpg'],
+  },
+
+  ugc: [
+    { src: 'https://media.istockphoto.com/id/184932378/photo/happy-group-of-people-in-blue-shirts.jpg?s=612x612&w=0&k=20&c=LFnQYGYDbLRMQ9KekDVEqsWs3tTTA-lNW4IajasqTSo=', span: '2r' },
+    { src: 'https://img.freepik.com/premium-photo/group-people-wearing-t-shirts-that-say-brand_915071-2069.jpg', span: '' },
+    { src: 'https://kobraseo.com/wp-content/uploads/2022/08/1-2.png', span: '2c' },
+    { src: 'https://t3.ftcdn.net/jpg/03/54/24/50/360_F_354245058_3EFMkxvU82wk3AdX5nQlYvIAMQIjNzsG.jpg', span: '' },
+    { src: 'https://static.fibre2fashion.com//articleresources/images/88/8795/ssAdobeStock_709814180_Small.jpg', span: '2r' },
+    { src: 'https://img.freepik.com/premium-photo/woman-student-with-robot-model-arm_1016675-1790.jpg?uid=P43179976&ga=GA1.1.556678044.1717144019&semt=ais_hybrid', span: '' },
+  ],
+
+  catalogues: [
+    { cover: 'https://picsum.photos/seed/cat-ss26/800/1100.jpg',  title: 'Summer Statement', season: 'SS26', tag: 'Current' },
+    { cover: 'https://picsum.photos/seed/cat-aw25/800/1100.jpg',  title: 'After Dark',        season: 'AW25', tag: '' },
+    { cover: 'https://picsum.photos/seed/cat-ss25/800/1100.jpg',  title: 'Daybreak',           season: 'SS25', tag: '' },
+    { cover: 'https://picsum.photos/seed/cat-aw24/800/1100.jpg',  title: 'Noir Edit',          season: 'AW24', tag: 'Archive' },
+    { cover: 'https://picsum.photos/seed/cat-ss24/800/1100.jpg',  title: 'Raw Basics',         season: 'SS24', tag: 'Archive' },
+    { cover: 'https://picsum.photos/seed/cat-aw23/800/1100.jpg',  title: 'Genesis',            season: 'AW23', tag: 'Archive' },
+  ],
+};
+/* ═══════════════════════════════════════════════════════════════════
+   END OF IMAGE CONFIGURATION
+   ═══════════════════════════════════════════════════════════════════ */
+
+
+function getProductImage(productId, index = 0) {
+  return IMAGE_CONFIG.products[productId]?.[index] || '';
+}
+
+const products = [
+  { id: 1, name: "Phantom Tee",   price: 1799, color: "Black",     category: "tees",        sellingFast: true,  sizes: ["S","M","L","XL","XXL"],       soldOut: ["XS"],          trending: 5 },
+  { id: 2, name: "Ghost Crew",    price: 2199, color: "Off-White", category: "tees",        sellingFast: false, sizes: ["XS","S","M","L","XL"],       soldOut: [],              trending: 3 },
+  { id: 3, name: "Silent Hoodie", price: 3299, color: "Charcoal",  category: "hoodies",     sellingFast: true,  sizes: ["M","L","XL"],                soldOut: ["XS","S","XXL"], trending: 8 },
+  { id: 4, name: "Stark Jogger",  price: 2799, color: "Black",     category: "bottoms",     sellingFast: false, sizes: ["S","M","L","XL"],             soldOut: ["XS","XXL"],    trending: 4 },
+  { id: 5, name: "Void Tee",      price: 1799, color: "Grey",      category: "tees",        sellingFast: true,  sizes: ["XS","S","M","L","XL","XXL"], soldOut: [],              trending: 7 },
+  { id: 6, name: "Shadow Zip",    price: 3499, color: "Black",     category: "hoodies",     sellingFast: false, sizes: ["M","L","XL"],                soldOut: ["XS","S","XXL"], trending: 2 },
+  { id: 7, name: "Drift Shorts",  price: 1999, color: "Charcoal",  category: "bottoms",     sellingFast: false, sizes: ["S","M","L","XL"],             soldOut: ["XS","XXL"],    trending: 1 },
+  { id: 8, name: "Echo Cap",      price: 999,  color: "Black",     category: "accessories", sellingFast: true,  sizes: ["ONE SIZE"],                  soldOut: [],              trending: 6 },
+];
+
+let cart = [];
+let currentPage = 'home';
+let currentProduct = null;
+let selectedPdpSize = null;
+let selectedQaSize = null;
+let currentQaProduct = null;
+let activeFilter = 'all';
+let promoApplied = false;
+let checkoutSummaryOpen = false;
+
+function initImages() {
+  document.getElementById('img-hero').src = IMAGE_CONFIG.hero;
+  document.getElementById('img-essential-1').src = IMAGE_CONFIG.essentials.phantom;
+  document.getElementById('img-essential-2').src = IMAGE_CONFIG.essentials.ghost;
+  document.getElementById('img-essential-3').src = IMAGE_CONFIG.essentials.silent;
+  document.getElementById('img-essential-5').src = IMAGE_CONFIG.essentials.void;
+  const aboutImg = document.getElementById('img-about');
+  if (aboutImg) aboutImg.src = IMAGE_CONFIG.about;
+  renderUGC();
+  renderCatalogues();
+}
+
+function navigateTo(page, data) {
+  document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+  const target = document.getElementById('page-' + page);
+  if (target) { target.classList.add('active'); currentPage = page; }
+  const nav = document.getElementById('main-nav');
+  const footer = document.getElementById('main-footer');
+  if (page === 'checkout' || page === 'confirmation') { nav.classList.add('hidden'); footer.classList.add('hidden'); }
+  else { nav.classList.remove('hidden'); footer.classList.remove('hidden'); }
+  if (page === 'product' && data) { currentProduct = data; selectedPdpSize = null; renderPDP(); }
+  if (page === 'cart') renderCart();
+  if (page === 'checkout') renderCheckout();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  setTimeout(() => initScrollAnimations(), 50);
+  lucide.createIcons();
+}
+
+document.getElementById('menu-toggle').addEventListener('click', () => {
+  document.getElementById('mobile-menu').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+});
+function closeMobileMenu() { document.getElementById('mobile-menu').classList.add('hidden'); document.body.style.overflow = ''; }
+
+function renderProductCard(product, context = 'grid') {
+  const tag = product.sellingFast ? `<span class="absolute top-2 left-2 bg-brand-red text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-brand z-10">🔥 Selling Fast</span>` : '';
+  const imgClass = context === 'scroll' ? 'w-[260px] md:w-[300px] flex-shrink-0 snap-start' : '';
+  const action = context === 'shop' ? `openQuickAdd(${product.id})` : `viewProduct(${product.id})`;
+  return `<div class="${imgClass} group cursor-pointer" onclick="${action}"><div class="relative overflow-hidden rounded-brand bg-brand-card aspect-[3/4]">${tag}<img src="${getProductImage(product.id)}" alt="${product.name}" class="w-full h-full object-cover ken-burns" loading="lazy"></div><div class="mt-3"><h3 class="font-heading text-xs md:text-sm uppercase tracking-wider">${product.name}</h3><p class="text-brand-grey text-xs md:text-sm mt-0.5">₹${product.price.toLocaleString('en-IN')}</p></div></div>`;
+}
+
+function renderBestSellers() {
+  const sorted = [...products].sort((a, b) => b.trending - a.trending);
+  document.getElementById('bestsellers-scroll').innerHTML = sorted.map(p => renderProductCard(p, 'scroll')).join('');
+}
+
+function renderUGC() {
+  const grid = document.getElementById('ugc-grid');
+  if (!grid) return;
+  grid.innerHTML = IMAGE_CONFIG.ugc.map(item => {
+    const spanClass = item.span === '2r' ? 'span-2r' : item.span === '2c' ? 'span-2c' : '';
+    return `<div class="${spanClass} overflow-hidden rounded-brand"><img src="${item.src}" alt="Community" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" loading="lazy"></div>`;
+  }).join('');
+}
+
+function renderCatalogues() {
+  const grid = document.getElementById('catalogue-grid');
+  if (!grid) return;
+  grid.innerHTML = IMAGE_CONFIG.catalogues.map(cat => `
+    <div class="catalogue-card group aspect-[3/4] fade-up">
+      <img src="${cat.cover}" alt="${cat.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy">
+      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+      ${cat.tag ? `<span class="absolute top-4 left-4 bg-brand-gold text-brand-black text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-brand z-10">${cat.tag}</span>` : ''}
+      <div class="absolute bottom-0 left-0 right-0 p-5 z-10">
+        <p class="text-brand-gold text-[10px] font-medium uppercase tracking-[0.3em] mb-1">${cat.season}</p>
+        <h3 class="font-heading text-xl md:text-2xl uppercase tracking-tight">${cat.title}</h3>
+      </div>
+      <div class="absolute bottom-5 right-5 w-10 h-10 border border-white/20 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:border-brand-gold transition-all duration-300 bg-black/20 backdrop-blur-sm z-10">
+        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+      </div>
+    </div>
+  `).join('');
+  lucide.createIcons();
+}
+
+function renderShopGrid() {
+  let filtered = [...products];
+  if (activeFilter !== 'all') {
+    const f = activeFilter.toLowerCase();
+    if (['tees','hoodies','bottoms','accessories'].includes(f)) filtered = filtered.filter(p => p.category === f);
+    else filtered = filtered.filter(p => p.sizes.map(s => s.toLowerCase()).includes(f));
+  }
+  const sort = document.getElementById('sort-select').value;
+  if (sort === 'low-high') filtered.sort((a, b) => a.price - b.price);
+  else if (sort === 'high-low') filtered.sort((a, b) => b.price - a.price);
+  else if (sort === 'newest') filtered.sort((a, b) => b.id - a.id);
+  else filtered.sort((a, b) => b.trending - a.trending);
+  document.getElementById('shop-grid').innerHTML = filtered.length > 0 ? filtered.map(p => renderProductCard(p, 'shop')).join('') : '<p class="col-span-full text-center text-brand-grey py-20">No pieces match this filter.</p>';
+  document.getElementById('product-count').textContent = filtered.length + ' Items';
+}
+
+function setFilter(btn) {
+  document.querySelectorAll('.filter-pill').forEach(p => { p.classList.remove('active'); p.classList.add('text-brand-grey'); });
+  btn.classList.add('active'); btn.classList.remove('text-brand-grey');
+  activeFilter = btn.dataset.filter; renderShopGrid();
+}
+
+function openQuickAdd(productId) {
+  const product = products.find(p => p.id === productId); if (!product) return;
+  currentQaProduct = product; selectedQaSize = null;
+  document.getElementById('qa-image').src = getProductImage(product.id);
+  document.getElementById('qa-name').textContent = product.name + ' — ' + product.color;
+  document.getElementById('qa-price').textContent = '₹' + product.price.toLocaleString('en-IN');
+  document.getElementById('qa-sizes').innerHTML = product.sizes.map(s => {
+    const so = product.soldOut.includes(s);
+    return `<button class="size-btn px-4 py-2.5 border border-brand-border text-xs uppercase tracking-wider rounded-brand ${so ? 'sold-out' : ''}" onclick="selectQaSize(this, '${s}')" ${so ? 'disabled' : ''}>${s}</button>`;
+  }).join('');
+  document.getElementById('qa-add-btn').disabled = true;
+  document.getElementById('quick-add-drawer').classList.remove('hidden');
+  document.body.style.overflow = 'hidden'; lucide.createIcons();
+}
+function selectQaSize(btn, size) {
+  document.querySelectorAll('#qa-sizes .size-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected'); selectedQaSize = size;
+  document.getElementById('qa-add-btn').disabled = false;
+}
+function closeQuickAdd() { document.getElementById('quick-add-drawer').classList.add('hidden'); document.body.style.overflow = ''; }
+function quickAddToCart() { if (!selectedQaSize || !currentQaProduct) return; addToCart(currentQaProduct.id, selectedQaSize); closeQuickAdd(); }
+
+function viewProduct(productId) { const product = products.find(p => p.id === productId); if (product) navigateTo('product', product); }
+
+function renderPDP() {
+  const p = currentProduct; if (!p) return;
+  const images = IMAGE_CONFIG.products[p.id] || [];
+  document.getElementById('pdp-gallery').innerHTML = images.map((src, i) => `<div class="w-full flex-shrink-0 snap-center"><img src="${src}" alt="${p.name} view ${i+1}" class="w-full aspect-[4/5] object-cover"></div>`).join('');
+  document.getElementById('pdp-dots').innerHTML = images.map((_, i) => `<button class="w-2 h-2 rounded-full transition-colors ${i === 0 ? 'bg-brand-gold' : 'bg-brand-border'}" onclick="scrollToGallerySlide(${i})"></button>`).join('');
+  document.getElementById('pdp-name').textContent = p.name + ' — ' + p.color;
+  document.getElementById('pdp-price').textContent = '₹' + p.price.toLocaleString('en-IN');
+  document.getElementById('pdp-sizes').innerHTML = p.sizes.map(s => {
+    const so = p.soldOut.includes(s);
+    return `<button class="size-btn px-4 py-2.5 border border-brand-border text-xs uppercase tracking-wider rounded-brand ${so ? 'sold-out' : ''}" onclick="selectPdpSize(this, '${s}')" ${so ? 'disabled' : ''}>${s}</button>`;
+  }).join('');
+  document.getElementById('pdp-add-btn').disabled = true; lucide.createIcons();
+}
+
+function selectPdpSize(btn, size) {
+  document.querySelectorAll('#pdp-sizes .size-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected'); selectedPdpSize = size;
+  document.getElementById('pdp-add-btn').disabled = false;
+}
+
+function scrollToGallerySlide(index) {
+  const gallery = document.getElementById('pdp-gallery');
+  if (gallery.children[index]) { gallery.children[index].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); updateGalleryDots(index); }
+}
+
+function updateGalleryDots(activeIndex) {
+  const dots = document.getElementById('pdp-dots').children;
+  for (let i = 0; i < dots.length; i++) dots[i].className = `w-2 h-2 rounded-full transition-colors ${i === activeIndex ? 'bg-brand-gold' : 'bg-brand-border'}`;
+}
+
+document.getElementById('pdp-gallery')?.addEventListener('scroll', function() {
+  const sw = this.children[0]?.offsetWidth || 1;
+  updateGalleryDots(Math.round(this.scrollLeft / sw));
+});
+
+function pdpAddToCart() { if (!selectedPdpSize || !currentProduct) return; addToCart(currentProduct.id, selectedPdpSize); }
+
+function openSizeGuide() { document.getElementById('size-guide-modal').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+function closeSizeGuide() { document.getElementById('size-guide-modal').classList.add('hidden'); document.body.style.overflow = ''; }
+
+function toggleAccordion(trigger) {
+  const content = trigger.nextElementSibling; const icon = trigger.querySelector('[data-lucide]');
+  const isOpen = content.classList.contains('open');
+  document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('open'));
+  document.querySelectorAll('.accordion-trigger [data-lucide]').forEach(i => i.style.transform = '');
+  if (!isOpen) { content.classList.add('open'); if (icon) icon.style.transform = 'rotate(180deg)'; }
+}
+
+function addToCart(productId, size) {
+  const product = products.find(p => p.id === productId); if (!product) return;
+  const existing = cart.find(item => item.product.id === productId && item.size === size);
+  if (existing) existing.qty++; else cart.push({ product, size, qty: 1 });
+  updateCartBadge(); bounceCartIcon();
+  showToast(`${product.name} (${size}) added to cart`, 'success');
+}
+function removeFromCart(index) { cart.splice(index, 1); updateCartBadge(); renderCart(); }
+function updateQty(index, delta) { cart[index].qty += delta; if (cart[index].qty <= 0) { removeFromCart(index); return; } renderCart(); }
+function updateCartBadge() {
+  const badge = document.getElementById('cart-badge');
+  const total = cart.reduce((sum, item) => sum + item.qty, 0);
+  if (total > 0) { badge.textContent = total; badge.classList.remove('hidden'); } else { badge.classList.add('hidden'); }
+}
+function bounceCartIcon() { const icon = document.getElementById('cart-icon'); icon.classList.remove('cart-bounce'); void icon.offsetWidth; icon.classList.add('cart-bounce'); }
+function getCartSubtotal() { return cart.reduce((sum, item) => sum + (item.product.price * item.qty), 0); }
+function getDiscount() { return promoApplied ? Math.round(getCartSubtotal() * 0.1) : 0; }
+
+function renderCart() {
+  const emptyEl = document.getElementById('cart-empty'); const contentEl = document.getElementById('cart-content'); const countEl = document.getElementById('cart-count-header');
+  if (cart.length === 0) { emptyEl.classList.remove('hidden'); contentEl.classList.add('hidden'); countEl.textContent = ''; return; }
+  emptyEl.classList.add('hidden'); contentEl.classList.remove('hidden');
+  countEl.textContent = `(${cart.reduce((s, i) => s + i.qty, 0)})`;
+  document.getElementById('cart-items').innerHTML = cart.map((item, idx) => `
+    <div class="flex items-center gap-4 py-5 ${idx > 0 ? 'border-t border-brand-border' : ''}">
+      <img src="${getProductImage(item.product.id)}" alt="${item.product.name}" class="w-20 h-24 md:w-24 md:h-28 object-cover rounded-brand bg-brand-card flex-shrink-0">
+      <div class="flex-1 min-w-0">
+        <h3 class="font-heading text-sm md:text-base uppercase tracking-wider truncate">${item.product.name}</h3>
+        <p class="text-brand-grey text-xs mt-0.5">Size: ${item.size}</p>
+        <div class="flex items-center gap-3 mt-3">
+          <button onclick="updateQty(${idx}, -1)" class="w-7 h-7 border border-brand-border rounded-brand flex items-center justify-center text-brand-grey hover:border-brand-gold hover:text-brand-gold transition-colors"><i data-lucide="minus" class="w-3 h-3"></i></button>
+          <span class="text-sm font-medium w-4 text-center">${item.qty}</span>
+          <button onclick="updateQty(${idx}, 1)" class="w-7 h-7 border border-brand-border rounded-brand flex items-center justify-center text-brand-grey hover:border-brand-gold hover:text-brand-gold transition-colors"><i data-lucide="plus" class="w-3 h-3"></i></button>
+        </div>
+      </div>
+      <div class="text-right flex-shrink-0">
+        <p class="text-sm md:text-base font-medium">₹${(item.product.price * item.qty).toLocaleString('en-IN')}</p>
+        <button onclick="removeFromCart(${idx})" class="text-brand-grey hover:text-brand-red transition-colors mt-2"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+      </div>
+    </div>`).join('');
+  const subtotal = getCartSubtotal(); const discount = getDiscount();
+  document.getElementById('cart-subtotal').textContent = '₹' + subtotal.toLocaleString('en-IN');
+  const dr = document.getElementById('cart-discount-row');
+  if (discount > 0) { dr.classList.remove('hidden'); document.getElementById('cart-discount').textContent = '-₹' + discount.toLocaleString('en-IN'); } else { dr.classList.add('hidden'); }
+  lucide.createIcons();
+}
+
+function applyPromo() {
+  const input = document.getElementById('promo-input'); const msg = document.getElementById('promo-msg'); const code = input.value.trim().toUpperCase();
+  if (code === 'VOGUE10') { promoApplied = true; msg.textContent = '✓ Code applied! 10% discount added.'; msg.className = 'text-xs mt-2 text-brand-gold'; msg.classList.remove('hidden'); input.disabled = true; input.classList.add('opacity-50'); renderCart(); showToast('Promo code VOGUE10 applied — 10% off!', 'success'); }
+  else { msg.textContent = 'Invalid code. Try VOGUE10.'; msg.className = 'text-xs mt-2 text-brand-red'; msg.classList.remove('hidden'); }
+}
+
+function renderCheckout() {
+  document.getElementById('checkout-item-count').textContent = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('checkout-items').innerHTML = cart.map(item => `<div class="flex items-center gap-3"><img src="${getProductImage(item.product.id)}" alt="${item.product.name}" class="w-12 h-14 object-cover rounded-brand bg-gray-100"><div class="flex-1 min-w-0"><p class="text-sm font-medium truncate">${item.product.name}</p><p class="text-xs text-gray-400">Size: ${item.size} × ${item.qty}</p></div><p class="text-sm">₹${(item.product.price * item.qty).toLocaleString('en-IN')}</p></div>`).join('');
+  const subtotal = getCartSubtotal(); const discount = getDiscount();
+  document.getElementById('checkout-subtotal').textContent = '₹' + subtotal.toLocaleString('en-IN');
+  if (discount > 0) { document.getElementById('checkout-discount-row').classList.remove('hidden'); document.getElementById('checkout-discount').textContent = '-₹' + discount.toLocaleString('en-IN'); } else { document.getElementById('checkout-discount-row').classList.add('hidden'); }
+  updateCheckoutTotal();
+  document.querySelectorAll('input[name="payment"]').forEach(r => r.addEventListener('change', updateCheckoutTotal));
+  lucide.createIcons();
+}
+
+function updateCheckoutTotal() {
+  const subtotal = getCartSubtotal(); const discount = getDiscount();
+  const payment = document.querySelector('input[name="payment"]:checked')?.value || 'upi';
+  const codFee = payment === 'cod' ? 50 : 0; const total = subtotal - discount + codFee;
+  document.getElementById('checkout-cod-fee-row').classList.toggle('hidden', codFee === 0);
+  document.getElementById('checkout-total').textContent = '₹' + total.toLocaleString('en-IN');
+  document.getElementById('checkout-total-btn').textContent = '₹' + total.toLocaleString('en-IN');
+}
+
+function toggleCheckoutSummary() {
+  checkoutSummaryOpen = !checkoutSummaryOpen;
+  document.getElementById('checkout-summary-content').classList.toggle('hidden', !checkoutSummaryOpen);
+  document.getElementById('checkout-summary-chevron').style.transform = checkoutSummaryOpen ? 'rotate(180deg)' : '';
+}
+
+function placeOrder(e) {
+  e.preventDefault();
+  const btn = document.getElementById('place-order-btn');
+  btn.textContent = 'Processing...'; btn.disabled = true; btn.classList.add('opacity-70');
+  setTimeout(() => { cart = []; promoApplied = false; updateCartBadge(); navigateTo('confirmation'); }, 1500);
+}
+
+/* ─── CONTACT FORM SUBMIT ─── */
+function submitContact(e) {
+  e.preventDefault();
+  showToast('Message sent! We\'ll get back to you within 24 hours.', 'success');
+  e.target.reset();
+}
+
+/* ─── TOAST ─── */
+function showToast(message, type = 'info') {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = `toast-in flex items-center gap-3 px-5 py-3.5 border rounded-brand shadow-xl bg-brand-card border-brand-border max-w-sm`;
+  toast.innerHTML = `<i data-lucide="${type === 'success' ? 'check-circle' : 'info'}" class="w-4 h-4 flex-shrink-0 ${type === 'success' ? 'text-brand-gold' : 'text-brand-grey'}"></i><span class="text-sm">${message}</span>`;
+  container.appendChild(toast); lucide.createIcons();
+  setTimeout(() => { toast.classList.remove('toast-in'); toast.classList.add('toast-out'); setTimeout(() => toast.remove(), 300); }, 3000);
+}
+
+/* ─── SCROLL ANIMATIONS ─── */
+function initScrollAnimations() {
+  const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-up:not(.visible)').forEach(el => observer.observe(el));
+}
+
+/* ─── NAV SCROLL + BACK TO TOP ─── */
+window.addEventListener('scroll', () => {
+  document.getElementById('main-nav').classList.toggle('nav-solid', window.scrollY > 50);
+  document.getElementById('back-to-top').classList.toggle('visible', window.scrollY > 600);
+});
+
+/* ─── BOOT ─── */
+document.addEventListener('DOMContentLoaded', () => {
+  initImages();
+  renderBestSellers();
+  renderShopGrid();
+  initScrollAnimations();
+  lucide.createIcons();
+  setTimeout(() => {
+    document.querySelectorAll('#page-home .fade-up').forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), i * 120);
+    });
+  }, 200);
+});
+</script>
+</body>
+</html>
